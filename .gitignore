@@ -1,0 +1,46 @@
+# Python & Virtual Environments
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local Runtime Data & Artifacts
+backend/data/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Environment Secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Frontend / Node (for M4+)
+node_modules/
+frontend/dist/
+frontend/.vite/
+playwright-report/
+test-results/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Tests (kept local only)
+tests_e2e/
+backend/tests/
+frontend/tests/
+**/__tests__/
+
