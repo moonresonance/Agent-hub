@@ -39,7 +39,7 @@
   <a href="#-系统架构">系统架构</a> •
   <a href="#-快速开始">快速开始</a> •
   <a href="#-开发路线图">开发路线</a> •
-  <a href="#-参考项目与致谢">参考项目</a> •
+  <a href="#-核心依赖与开源致谢">开源致谢</a> •
   <a href="#-参与贡献">参与贡献</a>
 </p>
 
@@ -64,14 +64,14 @@
 | **部署成本** | 依赖 Docker + Postgres + Redis + 独立向量库 | **零外部中间件**：单文件 SQLite WAL + FTS5 + `sqlite-vec`/NumPy |
 | **离线体验** | 通常强依赖外部 LLM / Embedding API Key | **开箱即用**：内置 Mock LLM、本地向量、RapidOCR CPU 与 Demo MCP |
 | **可观测性** | 黑盒执行，排查 Prompt 与检索召回困难 | **白盒全链路**：本地 SQLite 永久记录 Trace 瀑布流与 Token 用量，支持一键对接 LangSmith |
-| **工作流编排** | 表单式或纯代码，上下游变量难追踪 | **Dify / Coze 风格大画布**：Vue Flow 自由拖拽 + 悬浮抽屉 + `output_key` / `{{vars.*}}` 变量承接 |
+| **工作流编排** | 表单式或纯代码，上下游变量难追踪 | **可视化拖拽大画布**：Vue Flow 全屏自由拖拽 + 悬浮抽屉 + `output_key` / `{{vars.*}}` 变量承接 |
 | **模型灵活性** | 往往全局绑死单一 Provider | **细粒度热切换**：LLM / Embedding / OCR / Rerank 多档案管理，支持按会话或按工作流节点独立指定模型 |
 
 ---
 
 ## 🚀 核心特性
 
-### 1. 可视化拖拽工作流编排（Dify / Coze 风格）
+### 1. 可视化拖拽工作流编排
 - **全屏大画布 + 悬浮节点抽屉**：基于 `@vue-flow/core` 构建的自由拖拽 DAG 编排器，支持节点拖拽、自动排版、适应画布、小地图缩放、双向/宽松连线、环路检测，以及点击节点时平滑滑出的毛玻璃右侧属性抽屉。
 - **8 种核心节点**：`intent`（意图识别）、`llm`（模型推理）、`wiki`（知识库检索）、`ocr`（文档/图片识别）、`tool`（原生工具）、`mcp`（外部 MCP 工具）、`condition`（`TRUE`/`FALSE` 条件分支）、`output`（结果输出）。
 - **结构化输出参数与上下游承接**：任意节点可配置 `output_key`，下游通过 `{{vars.<output_key>}}`、`{{vars.<output_key>.<field>}}`、`{{steps.<node_id>.output}}` 及数组下标路径直接引用上游数据，支持与 JSON 定义双向实时同步及 SSE 流式单步调试。
@@ -361,20 +361,19 @@ pnpm build
 
 ---
 
-## 🌟 参考项目与致谢
+## 🌟 核心依赖与开源致谢
 
-Agent Hub 在交互理念、架构设计与核心组件上受到以下优秀开源项目的启发或基于其构建：
+Agent Hub 基于以下优秀的开源项目与开放协议构建，特此致谢：
 
-| 项目 | 角色 / 灵感来源 |
+| 项目 | 作用 |
 | --- | --- |
-| **[Dify](https://github.com/langgenius/dify)** | 可视化工作流编排体验、节点变量传递与 LLMOps 工作台灵感 |
-| **[Coze Studio](https://github.com/coze-dev/coze-studio)** | 全屏拖拽画布与按需浮层节点编辑交互参考 |
-| **[LobeChat](https://github.com/lobehub/lobe-chat)** | 极简高质感对话界面、多模型切换与现代化暗色设计参考 |
-| **[RAGFlow](https://github.com/infiniflow/ragflow)** | 混合检索、分块策略与二阶段重排（Rerank）工程实践参考 |
-| **[Vue Flow](https://github.com/bcakmakoglu/vue-flow)** | 前端高性能可视化流程图与节点连线核心引擎 |
 | **[FastAPI](https://github.com/fastapi/fastapi)** | 高性能异步 Python Web 与 OpenAPI 后端框架 |
+| **[Vue 3](https://github.com/vuejs/core)** | 渐进式前端响应框架与 TypeScript 生态 |
+| **[Vue Flow](https://github.com/bcakmakoglu/vue-flow)** | 前端高性能可视化流程图与节点连线核心引擎 |
 | **[Model Context Protocol](https://github.com/modelcontextprotocol)** | 开放标准的 Agent 工具与外部上下文协议 |
-| **[sqlite-vec](https://github.com/asg017/sqlite-vec)** / **[RapidOCR](https://github.com/RapidAI/RapidOCR)** | 零外部依赖的本地嵌入式向量检索与 CPU OCR 能力支撑 |
+| **[sqlite-vec](https://github.com/asg017/sqlite-vec)** | 零外部依赖的 SQLite 嵌入式向量检索扩展 |
+| **[RapidOCR](https://github.com/RapidAI/RapidOCR)** | 开箱即用的本地 CPU 离线 OCR 引擎 |
+| **[LangSmith](https://docs.smith.langchain.com/)** | 可选的云端全链路追踪与观测集成 |
 
 ---
 

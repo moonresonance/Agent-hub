@@ -39,7 +39,7 @@
   <a href="#-system-architecture">Architecture</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#-roadmap">Roadmap</a> •
-  <a href="#-related-projects--acknowledgements">Acknowledgements</a> •
+  <a href="#-core-stack--acknowledgements">Acknowledgements</a> •
   <a href="#-contributing">Contributing</a>
 </p>
 
@@ -64,14 +64,14 @@ Unlike heavy multi-container platforms that require PostgreSQL, Redis, Qdrant, a
 | **Deployment Footprint** | Docker + Postgres + Redis + external Vector DB | **Zero external middleware**: single-file SQLite WAL + FTS5 + `sqlite-vec`/NumPy |
 | **Out-of-the-Box UX** | Requires external LLM & Embedding API keys first | **Works offline immediately**: seeded Mock LLM, local vector search, RapidOCR CPU & Demo MCP |
 | **Observability** | Black-box runs; hard to debug prompts & retrieval | **Glass-box by default**: always-on SQLite trace waterfall & token metrics + optional LangSmith |
-| **Workflow Editor** | Form-heavy or code-only; opaque data flow | **Dify / Coze-style Studio**: full-bleed Vue Flow canvas, slide-over drawer & `output_key` / `{{vars.*}}` chaining |
+| **Workflow Editor** | Form-heavy or code-only; opaque data flow | **Visual Drag-and-Drop Studio**: full-bleed Vue Flow canvas, slide-over drawer & `output_key` / `{{vars.*}}` chaining |
 | **Model Flexibility** | Often tied to a single global provider | **Granular hot-swap**: multi-profile LLM / Embedding / OCR / Rerank overrideable per chat turn or workflow node |
 
 ---
 
 ## 🚀 Key Features
 
-### 1. Visual Drag-and-Drop Workflow Orchestration (Dify / Coze Style)
+### 1. Visual Drag-and-Drop Workflow Orchestration
 - **Full-Bleed Canvas + Slide-Over Inspector Drawer**: Interactive DAG studio powered by `@vue-flow/core` with free dragging, auto-layout, fit-to-view, minimap zoom/pan, loose/bidirectional edge connections, cycle detection, and an on-demand floating Node Inspector drawer.
 - **8 Core Node Types**: `intent` (Intent Classification), `llm` (LLM Inference), `wiki` (Knowledge Retrieval), `ocr` (Document/Image Extraction), `tool` (Native Tool), `mcp` (External MCP Tool), `condition` (`TRUE`/`FALSE` Branching), and `output` (Final Output).
 - **Output Parameters & Variable Chaining**: Configure a custom `output_key` on any node and reference structured upstream results via `{{vars.<output_key>}}`, `{{vars.<output_key>.<field>}}`, `{{steps.<node_id>.output}}`, and array index paths, with bidirectional Visual ↔ JSON sync and live SSE step streaming.
@@ -361,20 +361,19 @@ pnpm build
 
 ---
 
-## 🌟 Related Projects & Acknowledgements
+## 🌟 Core Stack & Acknowledgements
 
-Agent Hub draws inspiration from or builds on top of these great open-source projects:
+Agent Hub is built on top of these great open-source libraries and open protocols:
 
-| Project | Role / Inspiration |
+| Project | Role |
 | --- | --- |
-| **[Dify](https://github.com/langgenius/dify)** | Visual workflow orchestration UX, node variable chaining & LLMOps design |
-| **[Coze Studio](https://github.com/coze-dev/coze-studio)** | Full-bleed draggable canvas & on-demand floating node inspector pattern |
-| **[LobeChat](https://github.com/lobehub/lobe-chat)** | Minimalist chat UX, multi-model switching & refined dark aesthetic |
-| **[RAGFlow](https://github.com/infiniflow/ragflow)** | Hybrid retrieval, chunking strategy & two-stage reranking architecture |
-| **[Vue Flow](https://github.com/bcakmakoglu/vue-flow)** | Interactive graph canvas and node/edge orchestration engine |
 | **[FastAPI](https://github.com/fastapi/fastapi)** | High-performance async Python REST/SSE backend framework |
+| **[Vue 3](https://github.com/vuejs/core)** | Progressive frontend framework with TypeScript support |
+| **[Vue Flow](https://github.com/bcakmakoglu/vue-flow)** | Interactive graph canvas and node/edge orchestration engine |
 | **[Model Context Protocol](https://github.com/modelcontextprotocol)** | Open standard protocol for Agent tools and external context |
-| **[sqlite-vec](https://github.com/asg017/sqlite-vec)** / **[RapidOCR](https://github.com/RapidAI/RapidOCR)** | Zero-external-infra embedded vector search and offline CPU OCR |
+| **[sqlite-vec](https://github.com/asg017/sqlite-vec)** | Zero-external-infra embedded vector search extension for SQLite |
+| **[RapidOCR](https://github.com/RapidAI/RapidOCR)** | Out-of-the-box offline CPU OCR engine |
+| **[LangSmith](https://docs.smith.langchain.com/)** | Optional cloud trace and observability integration |
 
 ---
 
